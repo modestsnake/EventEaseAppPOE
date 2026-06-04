@@ -1,0 +1,74 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container mt-5">
+    <div class="row align-items-center mb-5">
+        <div class="col-md-7">
+            <h1 class="display-4 fw-bold text-primary">EventEase Management</h1>
+            <p class="lead text-muted">Streamline your venue bookings, event scheduling, and cloud-based asset management with ease.</p>
+            <div class="d-flex gap-3 mt-4">
+                <a asp-controller="Bookings" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-search me-2"></i>Find Bookings
+                </a>
+                <a asp-controller="Venues" asp-action="Index" class="btn btn-outline-primary btn-lg px-4">
+                    Explore Venues
+                </a>
+            </div>
+        </div>
+        <div class="col-md-5 d-none d-md-block text-center">
+            <i class="bi bi-cloud-check text-primary" style="font-size: 10rem; opacity: 0.1;"></i>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <div class="feature-icon bg-primary bg-gradient text-white rounded-3 mb-4 d-inline-flex align-items-center justify-content-center p-3">
+                        <i class="bi bi-building fs-2"></i>
+                    </div>
+                    <h3 class="h4">Venue Management</h3>
+                    <p class="text-muted small">Add and manage your physical locations. Integrated with Azure Blob Storage for high-quality venue imagery.</p>
+                    <a asp-controller="Venues" asp-action="Index" class="btn btn-link text-decoration-none p-0">Manage Venues <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <div class="feature-icon bg-success bg-gradient text-white rounded-3 mb-4 d-inline-flex align-items-center justify-content-center p-3">
+                        <i class="bi bi-calendar-event fs-2"></i>
+                    </div>
+                    <h3 class="h4">Event Scheduling</h3>
+                    <p class="text-muted small">Define event types and schedule detailed events. Features robust date validation and lookup categorization.</p>
+                    <a asp-controller="Events" asp-action="Index" class="btn btn-link text-decoration-none p-0">Manage Events <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow-sm text-center p-4">
+                <div class="card-body">
+                    <div class="feature-icon bg-info bg-gradient text-white rounded-3 mb-4 d-inline-flex align-items-center justify-content-center p-3">
+                        <i class="bi bi-funnel fs-2"></i>
+                    </div>
+                    <h3 class="h4">Advanced Search</h3>
+                    <p class="text-muted small">Consolidated view with advanced filtering by type, venue, and date range. Cloud-ready architecture.</p>
+                    <a asp-controller="Bookings" asp-action="Index" class="btn btn-link text-decoration-none p-0">View Search <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-4 bg-light rounded-4 shadow-sm">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h5 class="mb-1 fw-bold"><i class="bi bi-cpu me-2"></i>Part 3 Implementation Complete</h5>
+                <p class="mb-0 text-muted small">Azure Blob Storage, EventType Lookups, and Advanced Filtering are now active.</p>
+            </div>
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+                <span class="badge bg-success px-3 py-2 rounded-pill">Status: Ready for Cloud</span>
+            </div>
+        </div>
+    </div>
+</div>

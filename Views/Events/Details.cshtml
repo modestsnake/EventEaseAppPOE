@@ -1,0 +1,64 @@
+@model EventEaseApp.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Events</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-sm border-0">
+        <div class="row g-0">
+            <div class="col-md-5">
+                @if (!string.IsNullOrEmpty(Model.ImageURL))
+                {
+                    <img src="@Model.ImageURL" class="img-fluid rounded-start h-100" alt="@Model.Name" style="object-fit: cover; min-height: 300px;">
+                }
+                else
+                {
+                    <div class="bg-light text-center py-5 h-100 d-flex flex-column justify-content-center rounded-start" style="min-height: 300px;">
+                        <i class="bi bi-calendar-event text-muted" style="font-size: 5rem;"></i>
+                        <p class="text-muted">No Event Image</p>
+                    </div>
+                }
+            </div>
+            <div class="col-md-7">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="card-title text-primary mb-0">@Model.Name</h2>
+                        <span class="badge bg-info text-dark fs-6">@(Model.EventType?.Name ?? "General")</span>
+                    </div>
+                    
+                    <p class="lead text-muted">@Model.Description</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-sm-6 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h6 class="text-uppercase text-muted small fw-bold">Starts</h6>
+                                <p class="mb-0 fs-5"><i class="bi bi-calendar-check text-success me-2"></i>@Model.StartDate.ToString("MMMM dd, yyyy")</p>
+                                <p class="text-muted small">@Model.StartDate.ToString("hh:mm tt")</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <div class="p-3 bg-light rounded">
+                                <h6 class="text-uppercase text-muted small fw-bold">Ends</h6>
+                                <p class="mb-0 fs-5"><i class="bi bi-calendar-x text-danger me-2"></i>@Model.EndDate.ToString("MMMM dd, yyyy")</p>
+                                <p class="text-muted small">@Model.EndDate.ToString("hh:mm tt")</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <a asp-action="Edit" asp-route-id="@Model?.EventID" class="btn btn-primary">Edit Event</a>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

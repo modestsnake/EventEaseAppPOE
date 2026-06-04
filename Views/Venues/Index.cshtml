@@ -1,0 +1,47 @@
+@model IEnumerable<EventEaseApp.Models.Venue>
+
+@{
+    ViewData["Title"] = "Venues";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>@ViewData["Title"]</h1>
+        <a asp-action="Create" class="btn btn-primary">Add New Venue</a>
+    </div>
+
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(item.ImageURL))
+                    {
+                        <img src="@item.ImageURL" class="card-img-top" alt="@item.Name" style="height: 200px; object-fit: cover;">
+                    }
+                    else
+                    {
+                        <div class="bg-light text-center py-5" style="height: 200px;">
+                            <i class="bi bi-image text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted">No Image Available</p>
+                        </div>
+                    }
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Name</h5>
+                        <p class="card-text">
+                            <i class="bi bi-geo-alt-fill text-danger"></i> @item.Location<br />
+                            <i class="bi bi-people-fill text-primary"></i> Capacity: @item.Capacity
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between">
+                        <a asp-action="Details" asp-route-id="@item.VenueID" class="btn btn-sm btn-outline-info">View Details</a>
+                        <div class="btn-group btn-group-sm">
+                            <a asp-action="Edit" asp-route-id="@item.VenueID" class="btn btn-outline-secondary">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@item.VenueID" class="btn btn-outline-danger">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

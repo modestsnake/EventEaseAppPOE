@@ -1,0 +1,49 @@
+@model EventEaseApp.Models.Venue
+
+@{
+    ViewData["Title"] = "Venue Details";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Venues</a></li>
+            <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row">
+        <div class="col-md-6">
+            @if (!string.IsNullOrEmpty(Model.ImageURL))
+            {
+                <img src="@Model.ImageURL" class="img-fluid rounded shadow" alt="@Model.Name">
+            }
+            else
+            {
+                <div class="bg-light text-center py-5 rounded border" style="min-height: 300px;">
+                    <i class="bi bi-image text-muted" style="font-size: 5rem;"></i>
+                    <p class="text-muted">No Image Available</p>
+                </div>
+            }
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-primary">@Model.Name</h2>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-4">Location</dt>
+                        <dd class="col-sm-8">@Model.Location</dd>
+
+                        <dt class="col-sm-4">Capacity</dt>
+                        <dd class="col-sm-8">@Model.Capacity people</dd>
+                    </dl>
+                    <div class="mt-4">
+                        <a asp-action="Edit" asp-route-id="@Model?.VenueID" class="btn btn-primary">Edit Venue</a>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

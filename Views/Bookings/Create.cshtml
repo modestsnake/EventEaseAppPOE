@@ -1,0 +1,78 @@
+@model EventEaseApp.Models.Booking
+
+@{
+    ViewData["Title"] = "Create Booking";
+}
+
+<div class="container mt-4">
+    <h1>@ViewData["Title"]</h1>
+    <hr />
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="VenueID" class="form-label"></label>
+                            <select asp-for="VenueID" class="form-select" asp-items="ViewBag.VenueID">
+                                <option value="">-- Select Venue --</option>
+                            </select>
+                            <span asp-validation-for="VenueID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="EventID" class="form-label"></label>
+                            <select asp-for="EventID" class="form-select" asp-items="ViewBag.EventID">
+                                <option value="">-- Select Event --</option>
+                            </select>
+                            <span asp-validation-for="EventID" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="BookingDate" class="form-label"></label>
+                            <input asp-for="BookingDate" class="form-control" type="datetime-local" />
+                            <span asp-validation-for="BookingDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Status" class="form-label"></label>
+                            <select asp-for="Status" class="form-select">
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <span asp-validation-for="Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success">Create Booking</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="alert alert-warning shadow-sm">
+                <h5><i class="bi bi-exclamation-triangle"></i> Double Booking Protection</h5>
+                <p>The system will automatically check if the selected <strong>Venue</strong> is already booked for the chosen <strong>Date</strong>. You will receive an error if a conflict is detected.</p>
+            </div>
+            <div class="card bg-light border-0 mt-3">
+                <div class="card-body">
+                    <h6>Quick Reference</h6>
+                    <ul class="small text-muted">
+                        <li><strong>Confirmed:</strong> Venue is locked for the event.</li>
+                        <li><strong>Pending:</strong> Inquiry stage, not yet finalized.</li>
+                        <li><strong>Cancelled:</strong> Booking no longer active.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
