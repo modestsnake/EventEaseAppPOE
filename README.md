@@ -20,10 +20,9 @@ Welcome to the **EventEase Management System**, an ASP.NET Core MVC application 
 
 ### 2. Database Migrations
 Run the following commands in the Package Manager Console or Terminal to update the database schema:
-```bash
 dotnet ef migrations add AddEventTypeAndAdvancedFiltering
 dotnet ef database update
-```
+
 
 ### 3. Local Storage (Azurite)
 1. Start Azurite in your terminal or via the Visual Studio extension.
@@ -31,9 +30,7 @@ dotnet ef database update
 3. When you upload a venue image, it will be stored in a container named `venue-images`.
 
 ### 4. Running the App
-```bash
 dotnet run
-```
 Navigate to `https://localhost:5001` to view the dashboard.
 
 ## Azure Deployment Steps
@@ -44,11 +41,9 @@ Navigate to `https://localhost:5001` to view the dashboard.
 
 ## References & Attribution
 
-*Code developed by [Student Name] as part of CLDV6211 POE Part 3.*
+*Code developed by Asande Ngubane - ST10322821 as part of CLDV6211 POE Part 3.*
 
 - Microsoft. (2024). *Azure Blob storage documentation*. [Online]. Available at: https://learn.microsoft.com/en-us/azure/storage/blobs/ [Accessed 2 June 2026].
 - Microsoft. (2024). *ASP.NET Core MVC Overview*. [Online]. Available at: https://learn.microsoft.com/en-us/aspnet/core/mvc/overview [Accessed 3 June 2026].
 - Entity Framework Core. (2024). *Seed Data*. [Online]. Available at: https://learn.microsoft.com/en-us/ef/core/modeling/data-seeding [Accessed 4 June 2026].
 
----
-*Note: This project includes proper XML comments and code attribution for all new features implemented in Part 3.*
